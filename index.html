@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angelthon AI — твой ангел решений для кодинга</title>
+  <meta name="description" content="Angelthon AI — узкоспециализированный ИИ для Roblox, Web, Python и C++. Генерирует код, объясняет, тестирует и не сокращает ваши скрипты." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👼</text></svg>">
+  <style>
+    :root {
+      --bg: #0f1216;
+      --card: #151a21;
+      --text: #e7ebf0;
+      --muted: #a7b0bf;
+      --primary: #7dd3fc;
+      --accent: #a78bfa;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --border: #253043;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(167,139,250,.15), transparent 50%) var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: var(--primary); text-decoration: none }
+    a:hover { text-decoration: underline }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: grid; place-items: center;
+      color: #0b1020; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(167,139,250,.25);
+    }
+    .brand h1 {
+      font-size: 18px; margin: 0;
+      letter-spacing: .3px;
+    }
+    .brand small { color: var(--muted) }
+
+    .nav {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .tag {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px; border-radius: 999px; font-size: 12px;
+      background: rgba(21,26,33,.5);
+    }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
+      margin: 24px 0;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(21,26,33,.85), rgba(21,26,33,.65));
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px }
+    .muted { color: var(--muted) }
+
+    .input-row { display: grid; gap: 12px }
+    label { font-size: 13px; color: var(--muted) }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      background: #0c1116; color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+      font-family: var(--sans); font-size: 14px;
+      outline: none;
+    }
+    textarea { min-height: 140px; resize: vertical }
+
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top: 8px }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 14px;
+      color: #0b1020; background: var(--primary);
+      font-weight: 600; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(125,211,252,.35);
+    }
+    button.secondary {
+      background: transparent; color: var(--text);
+      border-color: var(--border);
+    }
+    button:disabled { opacity: .6; cursor: not-allowed }
+
+    .status {
+      display: flex; gap: 8px; align-items: center;
+      font-size: 13px; color: var(--muted);
+      margin-top: 6px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 3px rgba(167,139,250,.2);
+    }
+
+    .output {
+      display: grid; gap: 12px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      font-size: 12px; color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 10px;
+      background: rgba(21,26,33,.5);
+      cursor: pointer;
+    }
+    .tab.active {
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(167,139,250,.15) inset;
+    }
+
+    pre {
+      margin: 0;
+      background: #0c1116;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      overflow: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 22px; padding-top: 18px;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr }
+      .split { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand" aria-label="Angelthon AI">
+        <div class="logo" aria-hidden="true">A</div>
+        <div>
+          <h1>Angelthon AI</h1>
+          <small>Твой ангел решений для кодинга: Roblox, Web, Python, C++</small>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Навигация возможностей">
+        <span class="tag">Roblox · Lua</span>
+        <span class="tag">Web · HTML/CSS/JS</span>
+        <span class="tag">Python</span>
+        <span class="tag">C++</span>
+        <span class="tag">Учебные челленджи</span>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Рабочая зона">
+      <!-- Prompt & Controls -->
+      <div class="card" role="region" aria-labelledby="promptTitle">
+        <h2 id="promptTitle">Запрос к ИИ</h2>
+        <p class="muted">Опиши задачу максимально конкретно. Angelthon не сокращает ваши скрипты — расширяет их аккуратно и прозрачно.</p>
+
+        <div class="split">
+          <div class="input-row">
+            <label for="mode">Режим</label>
+            <select id="mode" aria-label="Выбор режима">
+              <option value="roblox">Roblox (Lua)</option>
+              <option value="web">Web (HTML/CSS/JS)</option>
+              <option value="python">Python</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <label for="template">Шаблон</label>
+            <select id="template" aria-label="Выбор шаблона">
+              <option value="none">Пусто / Своя задача</option>
+              <option value="roblox-door">Roblox: дверь с GamePass</option>
+              <option value="web-form">Web: форма подписки</option>
+              <option value="py-cli">Python: CLI фильтр JSON → CSV</option>
+              <option value="cpp-average">C++: среднее по вводимым числам</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-row" style="margin-top: 8px">
+          <label for="prompt">Описание задачи</label>
+          <textarea id="prompt" placeholder="Например: добавь в мой 300‑строчный скрипт новую функцию логирования событий, не изменяя существующие строки."></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="runBtn">Сгенерировать</button>
+          <button class="secondary" id="clearBtn">Очистить</button>
+        </div>
+
+        <div class="status" id="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Готов к работе</span>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="card" role="region" aria-labelledby="outputTitle">
+        <h2 id="outputTitle">Результат</h2>
+        <div class="tabs" role="tablist" aria-label="Вкладки результата">
+          <button class="tab active" data-tab="spec" role="tab" aria-selected="true">Спека</button>
+          <button class="tab" data-tab="code" role="tab">Код</button>
+          <button class="tab" data-tab="tests" role="tab">Тесты</button>
+          <button class="tab" data-tab="diff" role="tab">Diff</button>
+          <button class="tab" data-tab="instructions" role="tab">Инструкции</button>
+        </div>
+
+        <div class="output">
+          <div id="panel-spec" role="tabpanel">
+            <pre id="spec"><code>// Здесь появится формальная спецификация задачи
+// Формат: цель, окружение, требования, критерии приёмки, файлы, риски.</code></pre>
+          </div>
+          <div id="panel-code" role="tabpanel" hidden>
+            <pre id="code"><code>// Полный код без сокращений.
+// Angelthon принципиально не уменьшает длину существующих файлов.
+// Новые функции добавляются в конце или по месту, строго с диффом.</code></pre>
+          </div>
+          <div id="panel-tests" role="tabpanel" hidden>
+            <pre id="tests"><code>// Юнит‑тесты, чек‑листы ручной проверки, негативные кейсы.</code></pre>
+          </div>
+          <div id="panel-diff" role="tabpanel" hidden>
+            <pre id="diff"><code>// Патч‑дифф изменений, чтобы видеть, что именно добавлено.
+// Пример формата:
+// --- a/script.lua
+// +++ b/script.lua
+// @@ добавлено @@
+// + function logEvent(player, action) ... end</code></pre>
+          </div>
+          <div id="panel-instructions" role="tabpanel" hidden>
+            <pre id="instructions"><code>// Шаги развёртывания, куда класть файлы, как запускать и тестировать.</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Гарантия неизменности длины">
+      <h2>Гарантия расширения, а не сжатия</h2>
+      <ul>
+        <li><strong>Принцип:</strong> существующие строки не удаляются и не переписываются без явной команды.</li>
+        <li><strong>Дифф‑контроль:</strong> все изменения показываются как патч, чтобы легко проверить.</li>
+        <li><strong>Порог длины:</strong> итоговый размер файла ≥ исходного. Иначе — авто‑перегенерация.</li>
+        <li><strong>Версионирование:</strong> v1.0 → v1.1, с журналом изменений.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      © 2025 Angelthon AI. Создан как узкоспециализированный кодер‑ассистент, который объясняет, генерирует и проверяет. Свет — в коде.
+    </footer>
+  </div>
+
+  <script>
+    // Simple state manager for tabs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = {
+      spec: document.getElementById('panel-spec'),
+      code: document.getElementById('panel-code'),
+      tests: document.getElementById('panel-tests'),
+      diff: document.getElementById('panel-diff'),
+      instructions: document.getElementById('panel-instructions')
+    };
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        Object.values(panels).forEach(p => p.hidden = true);
+        t.classList.add('active');
+        panels[t.dataset.tab].hidden = false;
+      });
+    });
+
+    // Elements
+    const runBtn = document.getElementById('runBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const promptEl = document.getElementById('prompt');
+    const modeEl = document.getElementById('mode');
+    const templateEl = document.getElementById('template');
+    const statusEl = document.getElementById('status');
+    const specEl = document.getElementById('spec');
+    const codeEl = document.getElementById('code');
+    const testsEl = document.getElementById('tests');
+    const diffEl = document.getElementById('diff');
+    const instrEl = document.getElementById('instructions');
+
+    // Demo templates for immediate UX (no backend)
+    const TEMPLATES = {
+      "roblox-door": {
+        spec: `taskId: ROBLOX-001
+title: Дверь с GamePass и авто‑закрытием 3s
+env: Roblox Studio · Lua
+requirements:
+  - Открывать только владельцам GamePass
+  - Закрывать через 3 секунды
+  - Логировать попытки прохода (userId, timestamp, result)
+acceptance:
+  - Не‑владельцы не проходят
+  - Владельцы проходят стабильно
+files:
+  - ServerScriptService/DoorAccess.server.lua
+  - Part:Door/AutoClose.lua
+risks:
+  - Сетевые задержки MarketplaceService
+  - Неверный GamePass ID`,
+        code:
+`-- ServerScriptService/DoorAccess.server.lua
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local GAMEPASS_ID = 123456
+local door = workspace:FindFirstChild("Door")
+local logStore = {}
+
+local function logEvent(player, ok)
+  table.insert(logStore, {
+    userId = player.UserId,
+    ok = ok,
+    ts = os.time()
+  })
+end
+
+local function canPass(player)
+  local success, hasPass = pcall(function()
+    return MarketplaceService:UserOwnsGamePassAsync(player.UserId, GAMEPASS_ID)
+  end)
+  if not success then
+    logEvent(player, false)
+    return false
+  end
+  logEvent(player, hasPass)
+  return hasPass
+end
+
+door.Touched:Connect(function(hit)
+  local player = Players:GetPlayerFromCharacter(hit.Parent)
+  if not player then return end
+  if canPass(player) then
+    door.CanCollide = false
+    door.Transparency = 0.5
+    task.wait(3)
+    door.CanCollide = true
+    door.Transparency = 0
+  end
+end)
+
+-- Part:Door/AutoClose.lua
+-- Если дверь была открыта по другим причинам — авто‑закрыть через 3с
+local part = script.Parent
+part:GetPropertyChangedSignal("CanCollide"):Connect(function()
+  if part.CanCollide == false then
+    task.wait(3)
+    part.CanCollide = true
+    part.Transparency = 0
+  end
+end)
+`,
+        tests:
+`Roblox тест‑чеклист:
+- Владелец GamePass: проходит, дверь прозрачная на 3с, затем возвращается.
+- Не‑владелец: не проходит, лог добавлен с ok=false.
+- Неверный GAMEPASS_ID: pcall ловит ошибку, проход закрыт, лог ok=false.
+- Многократные касания: не застревает, повторные открытия корректны.`,
+        diff:
+`--- a/ServerScriptService/DoorAccess.server.lua
++++ b/ServerScriptService/DoorAccess.server.lua
+@@ добавлено @@
++ local logStore = {}
++ local function logEvent(player, ok) ... end
++ local function canPass(player) ... end
++ door.Touched:Connect(function(hit) ... end
+
+--- a/Part:Door/AutoClose.lua
++++ b/Part:Door/AutoClose.lua
+@@ новое @@
++ part:GetPropertyChangedSignal("CanCollide"):Connect(function() ... end)`,
+        instructions:
+`1) Переименуйте объект двери в workspace: "Door".
+2) Вставьте DoorAccess.server.lua в ServerScriptService.
+3) Привяжите AutoClose.lua как дочерний скрипт к части Door.
+4) Установите корректный GAMEPASS_ID.
+5) Протестируйте владельца и не‑владельца GamePass.`
+      },
+      "web-form": {
+        spec: `taskId: WEB-001
+title: Форма подписки с JS‑валидацией
+env: HTML/CSS/JS (Vanilla)
+requirements:
+  - Поле email + кнопка
+  - Валидация, сообщение об успехе/ошибке
+acceptance:
+  - Корректный email → успех
+  - Неверный → явная ошибка`,
+        code:
+`<!-- index.html фрагмент формы -->
+<form id="subscribeForm" class="card" style="margin-top: 8px">
+  <label for="email" class="muted">Email</label>
+  <input type="email" id="email" placeholder="Введите email">
+  <button type="submit" style="margin-top: 8px">Подписаться</button>
+  <p id="msg" class="muted" aria-live="polite" style="margin-top: 6px"></p>
+</form>
+
+<script>
+document.getElementById("subscribeForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("msg");
+  const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  if (regex.test(email)) {
+    msg.textContent = "Спасибо за подписку!";
+    msg.style.color = "#10b981";
+  } else {
+    msg.textContent = "Введите корректный email.";
+    msg.style.color = "#ef4444";
+  }
+});
+</script>`,
+        tests:
+`Web тест‑чеклист:
+- "user@example.com" → успех (зелёный текст).
+- "user@" → ошибка (красный текст).
+- Пустая строка → ошибка.
+- С фокусом на поле: клавиша Enter отправляет форму.`,
+        diff:
+`--- a/index.html
++++ b/index.html
+@@ добавлено @@
++ <form id="subscribeForm"> ... </form>
++ <script> валидация email </script>`,
+        instructions:
+`1) Откройте index.html в браузере.
+2) Введите email, нажмите подписку.
+3) Проверьте сообщения об успехе/ошибке.`
+      },
+      "py-cli": {
+        spec: `taskId: PY-CLI-001
+title: CLI фильтр JSON → CSV
+env: Python 3.10+
+requirements:
+  - Чтение JSON
+  - Фильтр по status=active
+  - Вывод CSV`,
+        code:
+`# cli.py (структура примера, для интеграции в бекенд)
+import json, csv, sys
+def run(inp, outp):
+    with open(inp, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    rows = [r for r in data if r.get("status") == "active"]
+    with open(outp, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["id","name","status"])
+        for r in rows:
+            w.writerow([r.get("id"), r.get("name"), r.get("status")])
+if __name__ == "__main__":
+    run(sys.argv[1], sys.argv[2])`,
+        tests:
+`Python тест‑чеклист:
+- Валидный JSON с 3 активными → CSV 3 строк + заголовок.
+- Невалидный JSON → исключение, добавить try/except при боевом использовании.`,
+        diff:
+`--- a/cli.py
++++ b/cli.py
+@@ новое @@
++ def run(inp, outp): ...`,
+        instructions:
+`python cli.py input.json output.csv`
+      },
+      "cpp-average": {
+        spec: `taskId: CPP-AVG-001
+title: Среднее по вводимым числам
+env: C++17
+requirements:
+  - Игнорировать некорректный ввод
+  - Подсчитать среднее`,
+        code:
+`// main.cpp
+#include <iostream>
+#include <limits>
+int main() {
+    double x, sum = 0; int cnt = 0;
+    while (std::cin >> x) { sum += x; cnt++; }
+    if (std::cin.fail() && !std::cin.eof()) {
+        std::cin.clear(); std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');
+    }
+    if (cnt == 0) { std::cout << "No numbers\\n"; return 0; }
+    std::cout << (sum / cnt) << "\\n";
+    return 0;
+}`,
+        tests:
+`C++ тест‑чеклист:
+- Ввод: 1 2 3 → 2
+- Ввод: 1 abc 3 → игнор строки, среднее по корректным.`,
+        diff:
+`--- a/main.cpp
++++ b/main.cpp
+@@ новое @@
++ while (std::cin >> x) { ... }`,
+        instructions:
+`g++ -std=c++17 -O2 main.cpp -o avg && echo "1 2 3" | ./avg`
+      }
+    };
+
+    function setStatus(text, kind = "idle") {
+      statusEl.querySelector('span:last-child').textContent = text;
+      const dot = statusEl.querySelector('.dot');
+      dot.style.background = kind === "error" ? 'var(--danger)'
+                         : kind === "ok" ? 'var(--ok)'
+                         : 'var(--accent)';
+      dot.style.boxShadow = `0 0 0 3px ${kind === "error" ? 'rgba(239,68,68,.2)' :
+                                        kind === "ok" ? 'rgba(16,185,129,.2)' :
+                                                        'rgba(167,139,250,.2)'}`
+    }
+
+    function fillPanels(payload) {
+      specEl.textContent = payload.spec || "// Спека отсутствует";
+      codeEl.textContent = payload.code || "// Код отсутствует";
+      testsEl.textContent = payload.tests || "// Тесты отсутствуют";
+      diffEl.textContent = payload.diff || "// Diff отсутствует";
+      instrEl.textContent = payload.instructions || "// Инструкции отсутствуют";
+    }
+
+    runBtn.addEventListener('click', async () => {
+      setStatus("Генерация ответа…");
+      const mode = modeEl.value;
+      const tmpl = templateEl.value;
+      const prompt = promptEl.value.trim();
+
+      // In real app: send {mode, tmpl, prompt} to backend.
+      // Here: demo behavior → template + prompt appended to spec.
+
+      let payload = {};
+      const base = TEMPLATES[tmpl];
+      if (base) {
+        payload = JSON.parse(JSON.stringify(base));
+        payload.spec += `
+
+userPrompt:
+  ${prompt || "(нет описания)"}
+
+policy:
+  - Не сокращать существующий код
+  - Добавлять новые функции как расширение
+  - Показать diff изменений`;
+      } else {
+        payload = {
+          spec: `taskId: CUSTOM
+mode: ${mode}
+userPrompt: ${prompt || "(нет описания)"}
+policy:
+  - Не сокращать код
+  - Версионирование v+1
+  - Обязательный diff`,
+          code: `// Здесь будет сгенерированный код под вашу задачу (${mode}).`,
+          tests: `// Здесь будут тесты/чек‑листы под вашу задачу (${mode}).`,
+          diff: `// Здесь будет diff (патч) кода.`,
+          instructions: `// Здесь будут инструкции по интеграции и запуску.`
+        };
+      }
+
+      fillPanels(payload);
+      setStatus("Готово", "ok");
+
+      // Switch to CODE tab automatically
+      tabs.forEach(x => x.classList.remove('active'));
+      Object.values(panels).forEach(p => p.hidden = true);
+      document.querySelector('.tab[data-tab="code"]').classList.add('active');
+      panels.code.hidden = false;
+    });
+
+    clearBtn.addEventListener('click', () => {
+      promptEl.value = "";
+      fillPanels({spec:"", code:"", tests:"", diff:"", instructions:""});
+      setStatus("Очищено");
+    });
+  </script>
+</body>
+</html>
